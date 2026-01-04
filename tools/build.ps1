@@ -105,10 +105,10 @@ else {
 if ($Launch -eq "y") {
     Write-Host "Auto-launch enabled. Starting app..."
     Start-Process $distAppPath
-    if (Test-Path $logPath) {
+    if (-not [string]::IsNullOrWhiteSpace($logPath) -and (Test-Path $logPath)) {
         Tail-LogFile $logPath
     }
-    else {
+    elseif (-not [string]::IsNullOrWhiteSpace($logPath)) {
         Write-Warning "Log file not found yet: $logPath"
     }
 }

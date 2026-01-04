@@ -16,6 +16,15 @@ from typing import Optional
 # CONSTANTS
 DEFAULT_BORDER_COLOR = "#444444"
 
+def resource_path(relative_path: str) -> str:
+    """Resolve resource paths for dev and PyInstaller builds."""
+    if getattr(sys, "frozen", False):
+        base_dir = getattr(sys, "_MEIPASS", os.path.abspath(os.path.dirname(__file__)))
+    else:
+        base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
+    return os.path.join(base_dir, relative_path)
+
+
 class TimeSheetApp(ctk.CTkFrame):
     """
     Main application frame containing all UI elements.
@@ -944,6 +953,13 @@ def main() -> None:
     """
     app = ctk.CTk()
     app.title("Time Sheet Calculator")
+    if os.name == "nt":
+        icon_path = resource_path(os.path.join("assets", "timesheet_calculator_icon.ico"))
+        if os.path.exists(icon_path):
+            try:
+                app.iconbitmap(icon_path)
+            except tk.TclError:
+                pass
     TimeSheetApp(app)
     app.mainloop()
 

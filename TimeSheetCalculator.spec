@@ -5,7 +5,7 @@ a = Analysis(
     ['src/app.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('assets/timesheet_calculator_icon.ico', 'assets')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
